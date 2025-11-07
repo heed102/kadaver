@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KADAVER MACABRE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Creepster&family=UnifrakturCook:wght@700&family=Courier+Prime&display=swap');
+
+    :root {
+      --negro: #0a0a0a;
+      --gris-hueso: #1a1a1a;
+      --tinta: #b71c1c;
+      --tinta-deslavada: #6b1a1a;
+      --papel: #e8dcc6;
+      --sombra: 0 0 8px rgba(183, 28, 28, 0.6);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--negro);
+      background-image:
+        linear-gradient(rgba(183, 28, 28, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(183, 28, 28, 0.05) 1px, transparent 1px);
+      background-size: 3px 3px;
+      color: var(--papel);
+      font-family: 'Courier Prime', monospace;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      border-bottom: 2px solid var(--tinta);
+      padding-bottom: 1.5rem;
+      position: relative;
+    }
+
+    header h1 {
+      font-family: 'UnifrakturCook', cursive;
+      font-size: 3rem;
+      color: var(--tinta);
+      text-shadow: var(--sombra);
+      letter-spacing: 3px;
+      animation: glitch 2s infinite;
+    }
+
+    @keyframes glitch {
+      0% { text-shadow: var(--sombra); }
+      20% { text-shadow: -2px 0 #fff, 2px 0 #0ff; }
+      40% { text-shadow: 2px 0 #f0f, -2px 0 #0ff; }
+      60% { text-shadow: -2px 0 #f0f, 2px 0 #fff; }
+      80% { text-shadow: 2px 0 #0ff, -2px 0 #f0f; }
+      100% { text-shadow: var(--sombra); }
+    }
+
+    header .slogan {
+      font-size: 1.1rem;
+      font-style: italic;
+      margin-top: 0.5rem;
+    }
+
+    nav {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    nav a {
+      color: var(--papel);
+      text-decoration: none;
+      border: 1px solid var(--tinta-deslavada);
+      padding: 0.5rem 1rem;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      background: var(--tinta);
+      color: var(--negro);
+      box-shadow: var(--sombra);
+    }
+
+    section {
+      max-width: 800px;
+      margin: 0 auto 3rem auto;
+      padding: 1.5rem;
+      background: var(--gris-hueso);
+      border-left: 4px solid var(--tinta);
+      box-shadow: 0 0 12px rgba(0,0,0,0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('https://www.transparenttextures.com/patterns/paper.png');
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    section h2 {
+      font-family: 'Creepster', cursive;
+      font-size: 2rem;
+      color: var(--tinta);
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+
+    section p, section ul {
+      margin-bottom: 1rem;
+    }
+
+    section ul {
+      list-style: none;
+      padding-left: 1rem;
+    }
+
+    section ul li::before {
+      content: "⸸ ";
+      color: var(--tinta);
+      font-weight: bold;
+      margin-right: 0.5rem;
+    }
+
+    a {
+      color: var(--tinta);
+      text-decoration: underline;
+    }
+
+    a:hover {
+      color: var(--papel);
+    }
+
+    /* Goteo de tinta */
+    .ink-drip {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 4px;
+      height: 40px;
+      background: var(--tinta);
+      opacity: 0.8;
+      animation: drip 4s infinite;
+      transform: translateX(-50%);
+    }
+
+    @keyframes drip {
+      0% { height: 0; opacity: 0; }
+      50% { height: 40px; opacity: 0.8; }
+      100% { height: 0; opacity: 0; }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: var(--tinta-deslavada);
+      border-top: 1px solid var(--tinta-deslavada);
+      padding-top: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>KADAVER MACABRE</h1>
+    <p class="slogan">Donde la oscuridad cobra vida.</p>
+    <div class="ink-drip"></div>
+    <nav>
+      <a href="#que-es">¿Qué es?</a>
+      <a href="#convocatoria">Convocatoria</a>
+      <a href="#contacto">Contacto</a>
+      <a href="https://instagram.com/kadavermacabre" target="_blank"><i class="fab fa-instagram"></i> IG</a>
+      <a href="mailto:kadavermacabre@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="que-es">
+      <h2>¿Qué es KADAVER MACABRE?</h2>
+      <p>Un fanzine de arte underground que habita la penumbra: el borde inquietante donde el símbolo, el ruido y la piel del papel se encuentran. Nacido y autogestionado en <strong>Resistencia, Chaco</strong>.</p>
+      <p>En nuestras páginas conviven ilustración, collage, fotografía analógica, poesía, narrativa breve, crónica nocturna y entrevistas a artistas que dialogan con lo ominoso, lo gótico, lo ritual, lo experimental.</p>
+      <p>No buscamos el shock fácil: buscamos atmósferas, profundidad y preguntas que sigan zumbando cuando cerrás el fanzine.</p>
+      <p>Cada edición es un objeto: tirada limitada, papeles con textura, tintas crudas, intervenciones manuales y procesos DIY que celebran el error hermoso.</p>
+      <p><strong>KADAVER MACABRE es comunidad:</strong> una trinchera creativa para voces nuevas y miradas intensas.</p>
+    </section>
+
+    <section id="convocatoria">
+      <h2>Convocatoria Abierta</h2>
+      <p>¿Querés publicar?</p>
+      <ul>
+        <li>Mandá hasta <strong>10 piezas</strong> o <strong>1.500 palabras</strong></li>
+        <li>Incluí una <strong>bio corta</strong> y tus <strong>datos de contacto</strong></li>
+        <li>Envialo a: <a href="mailto:kadavermacabre@gmail.com">kadavermacabre@gmail.com</a></li>
+        <li>O escribinos por IG: <a href="https://instagram.com/kadavermacabre" target="_blank">@kadavermacabre</a></li>
+      </ul>
+      <p>Aceptamos:</p>
+      <ul>
+        <li>Ilustración • Collage • Fotografía • Poesía • Relato • Cómic • Arte sonoro (QR) • Experimentos híbridos</li>
+      </ul>
+    </section>
+
+ <section id="contacto">
+  <h2>Contacto</h2>
+
+  <!-- WhatsApp -->
+  <p>
+    📲 WhatsApp:
+    <a href="https://wa.me/5493415123456?text=Hola,%20llegué%20desde%20KADAVER%20MACABRE" target="_blank" rel="noopener noreferrer">
+      +54 9 341 512 3456
+    </a>
+    <!-- 👉 EDITÁ ESTO: reemplazá 5493415123456 por tu número completo con código de país y sin + ni espacios -->
+  </p>
+
+  <!-- Instagram -->
+  <p>
+    📷 Instagram:
+    <a href="https://instagram.com/kadavermacabre" target="_blank" rel="noopener noreferrer">
+      @kadavermacabre
+    </a>
+    <!-- 👉 EDITÁ ESTO: cambiá "kadavermacabre" por tu usuario real -->
+  </p>
+
+  <!-- Facebook -->
+  <p>
+    🔵 Facebook:
+    <a href="https://facebook.com/kadavermacabre" target="_blank" rel="noopener noreferrer">
+      /kadavermacabre
+    </a>
+    <!-- 👉 EDITÁ ESTO: cambiá "kadavermacabre" por el nombre de tu página o perfil -->
+  </p>
+
+  <!-- Gmail -->
+  <p>
+    📧 Mail:
+    <a href="mailto:kadavermacabre@gmail.com">
+      kadavermacabre@gmail.com
+    </a>
+    <!-- 👉 EDITÁ ESTO: cambiá el correo por el que quieras recibir -->
+  </p>
+
+  <p>🕯️ Se consigue en ferias, librerías amigas y por pedido directo.</p>
+</section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 KADAVER MACABRE — Fanzine autogestionado desde Resistencia, Chaco.</p>
+  </footer>
+
+</body>
+</html>
